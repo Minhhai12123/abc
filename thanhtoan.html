@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Ghế Ngồi</title>
+    <style>
+        /* CSS tương tự cinema_management.html */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            background-image: url('https://i.imgur.com/your-cinema-background-image.jpg'); /* THAY URL ẢNH NỀN CỦA BẠN */
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        h2 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 20px; }
+        .form-group > div { flex: 1 1 200px; min-width: 180px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .btn { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 10px; }
+        .btn-save { background-color: #28a745; color: white; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-delete { background-color: #dc3545; color: white; }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: rgba(255, 255, 255, 0.85); }
+        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        .data-table th { background-color: rgba(0, 123, 255, 0.8); color: white; }
+        .data-table tbody tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Quản Lý Ghế Ngồi</h2>
+        
+        <div class="add-edit-form">
+            <div class="form-group">
+                <div><label>Chọn Phòng (ghe_ngoi.phong_chieu_id):</label> <select><option>Phòng Gold - Rạp Đà Nẵng</option></select></div>
+            </div>
+            <div class="form-group">
+                <div><label>Hàng (ghe_ngoi.hang):</label> <input type="text" placeholder="Ví dụ: A, B, C"></div>
+                <div><label>Số Ghế (ghe_ngoi.so):</label> <input type="number"></div>
+            </div>
+            <div class="form-group">
+                <div><label>Loại Ghế (ghe_ngoi.loai):</label> 
+                    <select>
+                        <option>thuong</option>
+                        <option>vip</option>
+                        <option>doi</option>
+                    </select>
+                </div>
+                <div><label>Giá Cơ Bản (ghe_ngoi.gia_co_ban):</label> <input type="number"></div>
+            </div>
+            <button class="btn btn-save">Lưu Thông Tin Ghế</button>
+        </div>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Phòng</th>
+                    <th>Hàng/Số</th>
+                    <th>Loại Ghế</th>
+                    <th>Giá Cơ Bản</th>
+                    <th>Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>A01</td>
+                    <td>Phòng Gold</td>
+                    <td>A/1</td>
+                    <td>thuong</td>
+                    <td>100,000</td>
+                    <td><button class="btn btn-primary">Sửa</button> <button class="btn btn-delete">Xóa</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

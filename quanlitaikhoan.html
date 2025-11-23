@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Tài Khoản</title>
+    <style>
+        /* -----------------------
+           CSS Layout Chính
+           ----------------------- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* -----------------------
+           Sidebar
+           ----------------------- */
+        .sidebar {
+            width: 250px;
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffc107; /* Màu vàng nổi bật */
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar nav ul li a:hover,
+        .sidebar nav ul li.active a {
+            background-color: #495057;
+            border-left: 3px solid #007bff;
+        }
+
+        /* -----------------------
+           Content Area
+           ----------------------- */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* -----------------------
+           Quản Lý Header/Toolbar
+           ----------------------- */
+        .management-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #218838;
+        }
+
+        /* -----------------------
+           Table
+           ----------------------- */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .data-table th {
+            background-color: #007bff;
+            color: white;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* -----------------------
+           Action Buttons
+           ----------------------- */
+        .action-btns button {
+            margin-right: 5px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar">
+            <h3>Cinema Admin</h3>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#">Quản Lý Tài Khoản</a></li>
+                    <li><a href="#">Quản Lý Phim</a></li>
+                    <li><a href="#">Quản Lý Lịch Chiếu</a></li>
+                    <li><a href="#">Quản Lý Khuyến Mãi</a></li>
+                    <li><a href="#">Thống Kê Doanh Thu</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <h1>Quản Lý Tài Khoản Nhân Viên</h1>
+
+            <div class="management-toolbar">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm theo Tên, Email hoặc Mã NV...">
+                </div>
+                <button class="btn-add">+ Thêm Nhân Viên Mới</button>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Họ Tên</th>
+                        <th>Email</th>
+                        <th>Vai Trò</th>
+                        <th>Chức Vụ</th>
+                        <th>Trạng Thái</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>101</td>
+                        <td>Nguyễn Văn A</td>
+                        <td>vana@cinema.vn</td>
+                        <td>Staff</td>
+                        <td>Quản Lý Rạp</td>
+                        <td>Đang làm</td>
+                        <td class="action-btns">
+                            <button class="btn-edit">Sửa</button>
+                            <button class="btn-delete">Xóa</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>102</td>
+                        <td>Trần Thị B</td>
+                        <td>thib@cinema.vn</td>
+                        <td>Staff</td>
+                        <td>Bán Vé</td>
+                        <td>Đang làm</td>
+                        <td class="action-btns">
+                            <button class="btn-edit">Sửa</button>
+                            <button class="btn-delete">Xóa</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>103</td>
+                        <td>Lê Hữu C</td>
+                        <td>huuc@cinema.vn</td>
+                        <td>Admin</td>
+                        <td>Super Admin</td>
+                        <td>Đang làm</td>
+                        <td class="action-btns">
+                            <button class="btn-edit">Sửa</button>
+                            <button class="btn-delete">Xóa</button>
+                        </td>
+                    </tr>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn Ghế</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        .container { width: 90%; max-width: 800px; margin: 20px auto; background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        h2 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 30px; text-align: center; }
+        .screen-area { background-color: #333; color: white; text-align: center; padding: 10px 0; margin-bottom: 30px; border-radius: 5px; font-weight: bold; }
+        .seat-map { text-align: center; margin-bottom: 30px; }
+        .seat-map .row { margin-bottom: 10px; font-weight: bold; display: flex; justify-content: center; align-items: center; }
+        .seat { width: 40px; height: 40px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; cursor: pointer; font-size: 12px; font-weight: 600; }
+        .seat.available { background-color: #e6e6e6; border-color: #999; }
+        .seat.booked { background-color: #dc3545; color: white; cursor: not-allowed; }
+        .seat.selected { background-color: #007bff; color: white; border-color: #0056b3; }
+        .seat.vip { border: 2px solid gold; }
+        .seat.doi { width: 80px; }
+        .legend { margin-top: 20px; text-align: center; }
+        .color-box { display: inline-block; width: 15px; height: 15px; border-radius: 3px; margin-right: 5px; }
+        .color-box.available { background-color: #e6e6e6; }
+        .color-box.selected { background-color: #007bff; }
+        .color-box.booked { background-color: #dc3545; }
+        .summary-box { border: 1px dashed #007bff; padding: 15px; margin-top: 20px; border-radius: 6px; text-align: right; }
+        .btn-primary { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Chọn Ghế - [Phòng Chiếu X]</h2>
+        <div class="screen-area">Màn Chiếu</div>
+
+        <div class="seat-map">
+            <div class="row">A:
+                <button class="seat normal available">A01</button>
+                <button class="seat normal selected">A02</button>
+                <button class="seat vip booked">A03</button>
+                <button class="seat normal available">A04</button>
+            </div>
+            <div class="row">B:
+                <button class="seat normal available">B01</button>
+                <button class="seat normal available">B02</button>
+                <button class="seat vip available">B03</button>
+                <button class="seat doi available">B04 (Đôi)</button>
+            </div>
+        </div>
+
+        <div class="legend">
+            <span><span class="color-box available"></span> Trống</span>
+            <span><span class="color-box selected"></span> Đang Chọn</span>
+            <span><span class="color-box booked"></span> Đã Đặt</span>
+            <span><span class="color-box" style="border: 2px solid gold;"></span> VIP</span>
+        </div>
+
+        <div class="summary-box">
+            <p>Ghế đã chọn: A02 (Normal)</p>
+            <p>Tạm tính: 120,000 VND</p>
+            <button class="btn btn-primary">Tiếp Tục Thanh Toán</button>
+        </div>
+    </div>
+</body>
+</html>

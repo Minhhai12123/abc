@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập</title>
+    <style>
+      /* CSS Cơ Bản cho Giao Diện Đăng Nhập */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .login-container {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        text-align: center;
+      }
+
+      h2 {
+        margin-bottom: 30px;
+        color: #333;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+
+      .forgot-password {
+        font-size: 12px;
+        color: #007bff;
+        text-decoration: none;
+        float: right;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-bottom: 10px;
+      }
+
+      .btn-login {
+        background-color: #007bff;
+        color: white;
+      }
+
+      .btn-register {
+        background-color: #6c757d;
+        color: white;
+      }
+
+      .social-login {
+        margin-top: 20px;
+        text-align: center;
+      }
+
+      .social-login .or-separator {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 15px 0;
+        font-size: 12px;
+        color: #999;
+      }
+
+      .social-login .or-separator::before,
+      .social-login .or-separator::after {
+        content: "";
+        flex-grow: 1;
+        height: 1px;
+        background-color: #ddd;
+        margin: 0 10px;
+      }
+
+      .btn-social {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 150px;
+        padding: 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+        margin: 5px;
+      }
+
+      .btn-facebook {
+        background-color: #3b5998;
+      }
+
+      .btn-google {
+        background-color: #dd4b39;
+      }
+
+      /* Icon styling (simplified) */
+      .btn-social::before {
+        content: "f"; /* placeholder icon */
+        margin-right: 8px;
+        font-family: "Font Awesome 5 Brands"; /* Giả định dùng Font Awesome */
+        font-weight: 900;
+      }
+      .btn-google::before {
+        content: "G"; /* placeholder icon */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Login</h2>
+      <form>
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <a href="#" class="forgot-password">Forgot password?</a>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button type="submit" class="btn btn-login">Login</button>
+        <button type="button" class="btn btn-register">Register</button>
+      </form>
+
+      <div class="social-login">
+        <div class="or-separator">OR</div>
+        <p>Sign in using your account with</p>
+        <div>
+          <a href="#" class="btn-social btn-facebook">Facebook</a>
+          <a href="#" class="btn-social btn-google">Google</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
